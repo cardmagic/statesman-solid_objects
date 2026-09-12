@@ -2,6 +2,8 @@
 
 ## 0.1.0 - Unreleased
 
+- Add SQLite, PostgreSQL, and MySQL CI with gated version-tag publishing to
+  RubyGems through OIDC and automatic GitHub Releases.
 - Introduce a Rails-only registered-machine Statesman adapter backed by Solid
   Objects mailboxes, fenced commit actions, and Active Record transition rows.
 - Require Solid Objects 0.14.6 for correct post-commit callback error handling.

@@ -15,9 +15,9 @@ unchanged. See [compatibility](docs/compatibility.md),
 [the seven design decisions](docs/design.md), and
 [verification](docs/verification.md).
 
-**41 tests and 217 assertions pass on SQLite, PostgreSQL, and MySQL**, with
-zero skips. The full lint/type-check pipeline and isolated gem installation
-also pass.
+The original adapter verification passed **41 tests and 217 assertions on
+SQLite, PostgreSQL, and MySQL**, with zero skips. CI also checks the tag-release
+gates. The full lint/type-check pipeline and isolated gem installation pass.
 
 ## Install
 
@@ -187,3 +187,10 @@ mise exec ruby@3.3.9 -- ruby -rbundler/setup -S rake
 
 `SOLID_OBJECTS_PATH` is an optional development override. It is unset during
 release-dependency verification.
+
+## Releases
+
+Pushing a matching version tag such as `v0.1.0` runs all CI checks, publishes
+the gem through RubyGems trusted publishing, and creates a GitHub Release.
+Ordinary commits do not publish. See [release setup and steps](docs/releases.md),
+including the pending publisher's expiration before the first release.
