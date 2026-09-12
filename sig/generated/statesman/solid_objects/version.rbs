@@ -1,0 +1,8 @@
+# Generated from lib/statesman/solid_objects/version.rb with RBS::Inline
+
+module Statesman
+  module SolidObjects
+    # @rbs VERSION: String
+    VERSION: ::String
+  end
+end

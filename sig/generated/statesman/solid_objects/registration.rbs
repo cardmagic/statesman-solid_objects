@@ -1,0 +1,43 @@
+# Generated from lib/statesman/solid_objects/registration.rb with RBS::Inline
+
+module Statesman
+  module SolidObjects
+    class Registration
+      @name: String
+
+      @parent_class: untyped
+
+      @transition_class: untyped
+
+      @machine_class: untyped
+
+      @association: Symbol
+
+      @after_commit: Symbol
+
+      attr_reader name: untyped
+
+      attr_reader parent_class: untyped
+
+      attr_reader transition_class: untyped
+
+      attr_reader machine_class: untyped
+
+      attr_reader association: untyped
+
+      attr_reader after_commit: untyped
+
+      # @rbs (name: String, parent_class: untyped, transition_class: untyped, machine_class: untyped, association: Symbol, ?after_commit: Symbol) -> void
+      def initialize: (name: String, parent_class: untyped, transition_class: untyped, machine_class: untyped, association: Symbol, ?after_commit: Symbol) -> void
+
+      # @rbs (untyped) -> String
+      def actor_id: (untyped) -> String
+
+      # @rbs (untyped) -> untyped
+      def history: (untyped) -> untyped
+
+      # @rbs (untyped, ?authorization_context: untyped, **untyped) -> untyped
+      def machine: (untyped, ?authorization_context: untyped, **untyped) -> untyped
+    end
+  end
+end

@@ -1,0 +1,48 @@
+# Generated from lib/statesman/solid_objects/execution.rb with RBS::Inline
+
+module Statesman
+  module SolidObjects
+    class Execution
+      @arguments: Hash[String, untyped]
+
+      @context: untyped
+
+      @definition: Registration
+
+      @parent: untyped
+
+      @write_started: bool
+
+      # @rbs () -> Execution?
+      def self.current: () -> Execution?
+
+      # @rbs (Hash[String, untyped], untyped) -> void
+      def initialize: (Hash[String, untyped], untyped) -> void
+
+      # @rbs () -> void
+      def call: () -> void
+
+      # @rbs () -> nil
+      def after_commit: () -> nil
+
+      # @rbs (Registration, untyped) -> bool
+      def matches?: (Registration, untyped) -> bool
+
+      # @rbs (untyped, String, String, Hash[untyped, untyped]) -> untyped
+      def persist: (untyped, String, String, Hash[untyped, untyped]) -> untyped
+
+      private
+
+      attr_reader arguments: untyped
+
+      attr_reader context: untyped
+
+      attr_reader definition: untyped
+
+      attr_reader parent: untyped
+
+      # @rbs () { () -> untyped } -> untyped
+      def within: () { () -> untyped } -> untyped
+    end
+  end
+end

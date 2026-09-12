@@ -1,0 +1,49 @@
+# Generated from lib/statesman/solid_objects/adapter.rb with RBS::Inline
+
+module Statesman
+  module SolidObjects
+    class Adapter
+      @transition_class: untyped
+
+      @parent_model: untyped
+
+      @observer: untyped
+
+      @definition: Registration
+
+      @authorization_context: untyped
+
+      attr_reader transition_class: untyped
+
+      attr_reader parent_model: untyped
+
+      # @rbs (untyped, untyped, untyped, ?Hash[Symbol, untyped]) -> void
+      def initialize: (untyped, untyped, untyped, ?Hash[Symbol, untyped]) -> void
+
+      # @rbs (String | Symbol | nil, String | Symbol, ?Hash[untyped, untyped]) -> untyped
+      def create: (String | Symbol | nil, String | Symbol, ?Hash[untyped, untyped]) -> untyped
+
+      # @rbs (?force_reload: bool) -> untyped
+      def last: (?force_reload: bool) -> untyped
+
+      # @rbs (?force_reload: bool) -> Array[untyped]
+      def history: (?force_reload: bool) -> Array[untyped]
+
+      # @rbs () -> nil
+      def reset: () -> nil
+
+      private
+
+      attr_reader definition: untyped
+
+      # @rbs () -> Integer
+      def next_sort_key: () -> Integer
+
+      # @rbs () -> Execution?
+      def execution: () -> Execution?
+
+      # @rbs (String) -> void
+      def authorize_read: (String) -> void
+    end
+  end
+end

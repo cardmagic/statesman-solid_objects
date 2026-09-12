@@ -1,0 +1,16 @@
+# Generated from lib/statesman/solid_objects.rb with RBS::Inline
+
+module Statesman
+  module SolidObjects
+    @registrations: Hash[String, Registration]
+
+    # @rbs () -> Hash[String, Registration]
+    def self.registrations: () -> Hash[String, Registration]
+
+    # @rbs (String | Symbol, **untyped) -> Registration
+    def self.register: (String | Symbol, **untyped) -> Registration
+
+    # @rbs () -> void
+    def self.install: () -> void
+  end
+end

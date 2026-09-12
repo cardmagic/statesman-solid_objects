@@ -1,0 +1,21 @@
+# Generated from lib/statesman/solid_objects/actor.rb with RBS::Inline
+
+module Statesman
+  module SolidObjects
+    class Actor < ::SolidObjects::Actor
+      # @rbs (registration: String, parent_id: String, to: String, metadata: Hash[String, untyped]) -> Integer
+      def transition: (registration: String, parent_id: String, to: String, metadata: Hash[String, untyped]) -> Integer
+
+      # @rbs (registration: String, parent_id: String) -> Integer
+      def initialize_state: (registration: String, parent_id: String) -> Integer
+
+      private
+
+      # @rbs (Registration, String) -> untyped
+      def parent_for: (Registration, String) -> untyped
+
+      # @rbs (Registration, untyped, String, Hash[String, untyped], from: String, operation: String) -> Integer
+      def stage_transition: (Registration, untyped, String, Hash[String, untyped], from: String, operation: String) -> Integer
+    end
+  end
+end
