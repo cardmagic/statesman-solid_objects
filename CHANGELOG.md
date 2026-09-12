@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 - Unreleased
+## 0.1.0 - 2026-09-12
 
 - Add SQLite, PostgreSQL, and MySQL CI with gated version-tag publishing to
   RubyGems through OIDC and automatic GitHub Releases.

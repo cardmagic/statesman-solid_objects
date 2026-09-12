@@ -10,18 +10,25 @@ Statesman 13.3. Machines are reconstructed from boot registrations and
 persisted parents; this is not a drop-in replacement for every Statesman
 callback pattern.
 
-Version **0.1.0 is a release candidate, not yet published to RubyGems**. Core and JS are
-unchanged. See [compatibility](docs/compatibility.md),
+Version **0.1.0**. See [compatibility](docs/compatibility.md),
 [the seven design decisions](docs/design.md), and
 [verification](docs/verification.md).
 
-The original adapter verification passed **41 tests and 217 assertions on
-SQLite, PostgreSQL, and MySQL**, with zero skips. CI also checks the tag-release
-gates. The full lint/type-check pipeline and isolated gem installation pass.
+**46 tests and 259 assertions pass on SQLite, PostgreSQL, and MySQL**, with
+zero skips, including the tag-release gates. The full lint/type-check pipeline
+and isolated gem installation also pass.
 
 ## Install
 
-Until the gem is published to RubyGems, install from GitHub:
+Add the gem to your Rails application's Gemfile:
+
+```ruby
+gem "statesman-solid_objects", "~> 0.1.0"
+```
+
+Then run `bundle install`.
+
+For the development version, install from GitHub:
 
 ```ruby
 gem "statesman-solid_objects", github: "cardmagic/statesman-solid_objects", branch: "main"
@@ -36,16 +43,10 @@ bundle exec rake build
 gem install ./pkg/statesman-solid_objects-0.1.0.gem
 ```
 
-For local Rails development before publication, reference this repository:
+For local Rails development, reference this repository:
 
 ```ruby
 gem "statesman-solid_objects", path: "../statesman-solid-objects"
-```
-
-Once published or installed locally, the Gemfile entry is:
-
-```ruby
-gem "statesman-solid_objects", "~> 0.1.0"
 ```
 
 Install Solid Objects' tables using its Rails installation instructions. Keep
