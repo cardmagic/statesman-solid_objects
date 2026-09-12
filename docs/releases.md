@@ -32,13 +32,20 @@ The GitHub `release` environment permits only tags matching `v*`, with no
 manual approval required. RubyGems trusts that environment and workflow via
 OIDC; no long-lived RubyGems API key is stored in GitHub.
 
-Before the first release, configure a
-[pending trusted publisher](https://rubygems.org/profile/oidc/pending_trusted_publishers)
-with the values above. Leave the reusable-workflow repository fields blank.
-The pending publisher created during setup was valid for about 12 hours.
-Check its expiration before the first tag and recreate it if necessary.
-The first successful push converts it into the gem's regular trusted
-publisher. Subsequent releases use the same workflow without repeating setup.
+Trusted publishing was verified end to end on September 12, 2026. The
+[v0.1.0 release run](https://github.com/cardmagic/statesman-solid_objects/actions/runs/34702202725)
+passed all checks, obtained OIDC credentials, published to
+[RubyGems](https://rubygems.org/gems/statesman-solid_objects/versions/0.1.0),
+and created the
+[GitHub Release](https://github.com/cardmagic/statesman-solid_objects/releases/tag/v0.1.0).
+The downloaded RubyGems and GitHub artifacts had identical SHA-256 checksums,
+and the published gem was installed and loaded successfully.
+
+That first upload converted the pending publisher into the gem's regular
+trusted publisher. Its initial expiration warning no longer applies;
+subsequent releases use the same workflow without repeating setup. Keep the
+RubyGems publisher configuration aligned if the repository, workflow filename,
+or environment changes.
 See the [RubyGems trusted-publishing guide](https://guides.rubygems.org/trusted-publishing/).
 
 ## Publish a version
@@ -48,18 +55,19 @@ See the [RubyGems trusted-publishing guide](https://guides.rubygems.org/trusted-
    `Gemfile.lock` with Bundler and update version-specific package tests.
 2. Run `bundle exec rake` and `bundle exec rake build`.
 3. Commit and push `main`; wait for all CI checks to pass.
-4. Push an annotated tag matching the version. For the first release:
+4. Push a new annotated tag matching the version. For example, after updating
+   the package to `0.1.1`:
 
    ```sh
-   git tag -a v0.1.0 -m "Version 0.1.0"
-   git push origin v0.1.0
+   git tag -a v0.1.1 -m "Version 0.1.1"
+   git push origin v0.1.1
    ```
 
 5. Watch that tag's CI run. Verify the RubyGems version, GitHub Release, and
    attached artifact before announcing publication.
 
-Configuring this pipeline does not publish a gem. Its first OIDC exchange
-and upload can only be validated end to end by an actual release.
+Configuration changes and ordinary commits do not publish a gem; publication
+requires pushing a new version tag. Do not reuse the existing `v0.1.0` tag.
 
 If the RubyGems upload succeeds but GitHub Release creation fails, the gem is
 already published. Check both services before retrying; RubyGems versions

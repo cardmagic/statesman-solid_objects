@@ -1,16 +1,19 @@
 # statesman-solid_objects
 
+[![CI](https://github.com/cardmagic/statesman-solid_objects/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cardmagic/statesman-solid_objects/actions/workflows/ci.yml)
+
 **Six concurrent transition attempts: one success, five domain rejections,
 zero transition conflicts.** The same synchronized race against Statesman's
 Active Record adapter produces one success and five `TransitionConflictError`s.
 
 A Rails-only Statesman storage adapter using Solid Objects mailboxes and
-transactional Active Record writes. Requires **Solid Objects 0.14.6+** and
-Statesman 13.3. Machines are reconstructed from boot registrations and
-persisted parents; this is not a drop-in replacement for every Statesman
-callback pattern.
+transactional Active Record writes. Requires **Ruby 3.3+**, **Solid Objects
+0.14.6+**, and Statesman 13.3. Machines are reconstructed from boot
+registrations and persisted parents; this is not a drop-in replacement for
+every Statesman callback pattern.
 
-Version **0.1.0**. See [compatibility](docs/compatibility.md),
+Version **[0.1.0](https://rubygems.org/gems/statesman-solid_objects/versions/0.1.0)**.
+See [compatibility](docs/compatibility.md),
 [the seven design decisions](docs/design.md), and
 [verification](docs/verification.md).
 
@@ -27,27 +30,6 @@ gem "statesman-solid_objects", "~> 0.1.0"
 ```
 
 Then run `bundle install`.
-
-For the development version, install from GitHub:
-
-```ruby
-gem "statesman-solid_objects", github: "cardmagic/statesman-solid_objects", branch: "main"
-```
-
-The development bundle uses published dependencies, not sibling checkouts:
-
-```sh
-bundle install
-bundle exec rake
-bundle exec rake build
-gem install ./pkg/statesman-solid_objects-0.1.0.gem
-```
-
-For local Rails development, reference this repository:
-
-```ruby
-gem "statesman-solid_objects", path: "../statesman-solid-objects"
-```
 
 Install Solid Objects' tables using its Rails installation instructions. Keep
 your Statesman transition model and table: parent foreign key, `to_state`,
@@ -171,7 +153,30 @@ Callbacks must not synchronously nest another transition; enqueue a separate
 authorized message instead. Every transition writer for a parent must use its
 actor.
 
-## Development checks
+## Development
+
+To use the development version in a Rails application, install from GitHub:
+
+```ruby
+gem "statesman-solid_objects", github: "cardmagic/statesman-solid_objects", branch: "main"
+```
+
+Or reference a local checkout:
+
+```ruby
+gem "statesman-solid_objects", path: "../statesman-solid-objects"
+```
+
+From this repository, install dependencies, run checks, and build the gem:
+
+```sh
+bundle install
+bundle exec rake
+bundle exec rake build
+gem install ./pkg/statesman-solid_objects-0.1.0.gem
+```
+
+The development bundle uses published dependencies, not sibling checkouts.
 
 `bundle exec rake` runs Minitest, Standard, RuboCop, RBS, and Steep.
 SQLite gets a fresh temporary database. For PostgreSQL/MySQL, use a dedicated,
@@ -191,7 +196,8 @@ release-dependency verification.
 
 ## Releases
 
-Pushing a matching version tag such as `v0.1.0` runs all CI checks, publishes
+Pushing a new matching version tag runs all CI checks, publishes
 the gem through RubyGems trusted publishing, and creates a GitHub Release.
-Ordinary commits do not publish. See [release setup and steps](docs/releases.md),
-including the pending publisher's expiration before the first release.
+Ordinary commits do not publish. Version
+[0.1.0](https://github.com/cardmagic/statesman-solid_objects/releases/tag/v0.1.0)
+was released through this pipeline. See [release steps](docs/releases.md).
